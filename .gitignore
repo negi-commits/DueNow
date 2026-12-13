@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.vercel
+.DS_Store
