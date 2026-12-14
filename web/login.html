@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in — Operations Tracker</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="room"></div>
+  <div class="rays"></div>
+  <div class="horizon"><span></span><span></span><span></span></div>
+  <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="photo" id="bgPhoto"></div>
+  <div class="scrim" id="bgScrim" hidden></div>
+</div>
+
+<main class="stage">
+  <section class="supers">
+    <div class="mark">
+      <span class="box">TS</span>
+      <span class="tx" id="orgLine">Thirty Six Toyota</span>
+    </div>
+
+    <h1>
+      <span class="line"><span>Every task.</span></span>
+      <span class="line"><span>Every deadline.</span></span>
+      <span class="line"><span class="accent">Nothing missed.</span></span>
+    </h1>
+
+    <div class="rule"></div>
+
+    <p class="sub">
+      The daily operations sheet, made live. Deadlines that chase themselves,
+      alerts that reach the phone, and one tap to close a job from anywhere.
+    </p>
+
+    <div class="feet">
+      <div><b>Tracked</b>Every recurring job, dated</div>
+      <div><b>Escalating</b>4h · 1h · 15min · overdue</div>
+      <div><b>One tap</b>Closed from the notification</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sign in</h2>
+    <p class="hint">Dealer GR110 · authorised users only</p>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="u">Username</label>
+        <input id="u" name="username" type="text" autocomplete="username"
+               placeholder="Enter username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="p">Password</label>
+        <input id="p" name="password" type="password" autocomplete="current-password"
+               placeholder="Enter password" required>
+      </div>
+      <button class="signin" id="go" type="submit">Sign in</button>
+      <div class="err" id="err" role="alert" aria-live="polite"></div>
+    </form>
+
+    <div class="demo" id="demoBox">
+      Demo access — Username <b>admin</b> &nbsp;·&nbsp; Password <b>toyota2026</b>
+    </div>
+  </section>
+</main>
+
+<script src="/static/login.js"></script>
+</body>
+</html>

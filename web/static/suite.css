@@ -1,0 +1,153 @@
+/* ===================================================================
+   Dealer Suite — shared design system
+   Light, red-accented, matching the existing dealership portals.
+   Mobile-first: every layout collapses cleanly to a phone.
+   =================================================================== */
+:root{
+  --red:#EB0A1E; --red-dk:#C00014; --red-soft:#fdeaec;
+  --ink:#15171a; --ink-soft:#4a4f57; --muted:#878d96;
+  --line:#e3e6ea; --bg:#f3f5f7; --surface:#fff; --surface-2:#f8fafc;
+  --good:#1a7f45; --good-bg:#e7f5ec;
+  --warn:#b3611a; --warn-bg:#fbf0e3;
+  --crit:#b3261e; --crit-bg:#fcebe9;
+  --accent:#0a4ea3; --accent-bg:#e8f0fb;
+  --violet:#6d43b8;
+  /* chart series — validated for contrast and colour-blind separation */
+  --s1:#257de0; --s2:#f47230; --s3:#1a7f45; --s4:#6d43b8;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  --shadow-md:0 6px 18px rgba(16,24,40,.10);
+  --shadow-lg:0 14px 36px rgba(16,24,40,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.45;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------------- app bar ---------------- */
+.appbar{background:var(--surface);border-bottom:3px solid var(--red);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+.appbar-in{max-width:1400px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .mark{
+  background:var(--red);color:#fff;font-weight:800;letter-spacing:1.5px;
+  padding:7px 11px;border-radius:7px;font-size:14px;flex:0 0 auto;
+}
+.brand .t{font-size:14.5px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .t small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.appbar .spacer{flex:1}
+.navlinks{display:flex;gap:4px}
+.navlinks a{
+  padding:7px 13px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  white-space:nowrap;transition:.15s;
+}
+.navlinks a:hover{background:var(--surface-2);color:var(--ink)}
+.navlinks a.on{background:var(--red);color:#fff}
+.pill{font-size:12px;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--line);
+  padding:5px 11px;border-radius:20px;white-space:nowrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink-soft);padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;transition:.15s;
+}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-dk);border-color:var(--red-dk);color:#fff}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:7px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.wrap{max-width:1400px;margin:0 auto;padding:20px 18px 70px}
+h1.page{font-size:20px;margin-bottom:2px}
+.page-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+
+/* ---------------- cards & KPIs ---------------- */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{font-size:14px;margin-bottom:2px}
+.card .csub{font-size:12px;color:var(--muted);margin-bottom:14px}
+
+.kpis{display:grid;gap:12px;margin-bottom:18px;
+  grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.kpi{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 16px;border-top:3px solid var(--red)}
+.kpi.good{border-top-color:var(--good)} .kpi.warn{border-top-color:var(--warn)}
+.kpi.crit{border-top-color:var(--crit)} .kpi.info{border-top-color:var(--accent)}
+.kpi.cold{border-top-color:#9aa0a6}
+.kpi .lbl{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.45px}
+.kpi .val{font-size:24px;font-weight:800;margin-top:3px;line-height:1.08;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:18px}
+.grid-even{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+
+/* ---------------- tables ---------------- */
+.table-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 18px;margin-bottom:18px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.dt th{background:#1a1a1a;color:#fff;font-weight:600;padding:9px 10px;text-align:left;
+  white-space:nowrap;font-size:11px;letter-spacing:.3px;position:sticky;top:0;z-index:2}
+table.dt td{padding:9px 10px;border-bottom:1px solid var(--surface-2);white-space:nowrap}
+table.dt td.r,table.dt th.r{text-align:right}
+table.dt tr:hover td{background:#fff7f7}
+table.dt tr.total td{background:var(--red-soft);font-weight:800;border-top:2px solid var(--red)}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------------- status chips ---------------- */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;white-space:nowrap}
+.chip.g{background:var(--good-bg);color:var(--good)}
+.chip.w{background:var(--warn-bg);color:var(--warn)}
+.chip.c{background:var(--crit-bg);color:var(--crit)}
+.chip.a{background:var(--accent-bg);color:var(--accent)}
+.chip.n{background:var(--surface-2);color:var(--ink-soft)}
+
+/* meters */
+.meter{background:var(--surface-2);height:9px;border-radius:6px;overflow:hidden}
+.meter span{display:block;height:100%;border-radius:6px;transition:width .7s var(--ease)}
+
+.empty{text-align:center;padding:52px 20px;color:var(--muted);font-size:13.5px}
+.footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px}
+
+/* ---------------- toasts ---------------- */
+.toasts{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);
+  border-radius:10px;padding:11px 14px;box-shadow:var(--shadow-lg);font-size:13px;max-width:320px;
+  animation:slideIn .25s var(--ease)}
+.toast.err{border-left-color:var(--crit)}
+@keyframes slideIn{from{transform:translateX(16px);opacity:0}}
+
+/* ---------------- motion ---------------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .65s var(--ease),transform .65s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------------- responsive ---------------- */
+@media(max-width:1000px){
+  .grid2,.grid-even{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .appbar-in{flex-wrap:wrap;padding:9px 13px;gap:9px}
+  .navlinks{order:3;width:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .navlinks a{font-size:13px;padding:7px 11px}
+  .brand .t{font-size:13.5px}
+  .wrap{padding:15px 13px 60px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:9px}
+  .kpi{padding:11px 13px}
+  .kpi .val{font-size:20px}
+  h1.page{font-size:18px}
+}
+
+.userchip{font-weight:700;color:var(--ink)}
+@media(max-width:720px){.userchip{display:none}}

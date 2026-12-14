@@ -1,0 +1,120 @@
+/* ===================================================================
+   Per-module animated backdrops.
+   These sit behind a working dashboard, so they are deliberately faint and
+   slow — enough to make each module feel distinct at a glance, not enough
+   to compete with the numbers. All CSS, no images, no JS.
+   =================================================================== */
+body[data-module]{position:relative;isolation:isolate}
+body[data-module]::before,
+body[data-module]::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+}
+
+/* ---------- OPERATIONS: a monitoring sweep over a fine grid ---------- */
+body[data-module="ops"]{background:var(--bg)}
+body[data-module="ops"]::before{
+  background-image:
+    linear-gradient(rgba(235,10,30,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235,10,30,.10) 1px, transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 72%);
+}
+/* the sweep: a soft band travelling down the page, like a radar pass */
+body[data-module="ops"]::after{
+  background:linear-gradient(180deg, transparent 0%, rgba(235,10,30,.13) 46%,
+             rgba(235,10,30,.24) 50%, rgba(235,10,30,.13) 54%, transparent 100%);
+  height:38vh; top:-38vh;
+  animation:opsSweep 11s linear infinite;
+}
+@keyframes opsSweep{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(calc(100vh + 38vh))}
+}
+
+/* ---------- SALES: slow rising columns, like a chart filling ---------- */
+body[data-module="sales"]{background:var(--bg)}
+body[data-module="sales"]::before{
+  background:
+    linear-gradient(180deg, transparent 55%, rgba(10,78,163,.17) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(10,78,163,.13) 0 34px, transparent 34px 86px);
+  mask-image:linear-gradient(180deg, transparent 20%, #000 100%);
+  -webkit-mask-image:linear-gradient(180deg, transparent 20%, #000 100%);
+  animation:salesRise 16s ease-in-out infinite alternate;
+  transform-origin:bottom;
+}
+@keyframes salesRise{
+  0%{transform:scaleY(.82);opacity:.55}
+  100%{transform:scaleY(1);opacity:1}
+}
+/* a pale diagonal growth line drifting across */
+body[data-module="sales"]::after{
+  background:linear-gradient(118deg, transparent 38%, rgba(37,125,224,.19) 50%, transparent 62%);
+  background-size:260% 100%;
+  animation:salesDrift 19s linear infinite;
+}
+@keyframes salesDrift{0%{background-position:160% 0}100%{background-position:-60% 0}}
+
+/* ---------- LEADS: slow pulses, like signals going back out ---------- */
+body[data-module="leads"]{background:var(--bg)}
+body[data-module="leads"]::before{
+  background:
+    radial-gradient(34% 38% at 12% 18%, rgba(26,127,69,.19), transparent 64%),
+    radial-gradient(30% 34% at 88% 26%, rgba(235,10,30,.13), transparent 66%),
+    radial-gradient(40% 42% at 50% 92%, rgba(26,127,69,.15), transparent 68%);
+  filter:blur(18px);
+  animation:leadsBreathe 20s ease-in-out infinite alternate;
+}
+@keyframes leadsBreathe{
+  0%{transform:scale(1) translateY(0);opacity:.75}
+  100%{transform:scale(1.1) translateY(-1.5%);opacity:1}
+}
+/* expanding rings from the upper left, staggered */
+body[data-module="leads"]::after{
+  background:
+    radial-gradient(circle at 10% 14%, transparent 0 18%, rgba(26,127,69,.15) 18.4% 19%, transparent 19.4%),
+    radial-gradient(circle at 10% 14%, transparent 0 30%, rgba(26,127,69,.11) 30.4% 31%, transparent 31.4%),
+    radial-gradient(circle at 10% 14%, transparent 0 44%, rgba(26,127,69,.08) 44.4% 45%, transparent 45.4%);
+  animation:leadsPing 9s ease-out infinite;
+}
+@keyframes leadsPing{
+  0%{transform:scale(.72);opacity:0}
+  22%{opacity:1}
+  100%{transform:scale(1.25);opacity:0}
+}
+
+/* Motion is decoration here; if the reader has asked for less of it, the
+   backdrops hold still rather than merely slowing down. */
+@media (prefers-reduced-motion: reduce){
+  body[data-module]::before,
+  body[data-module]::after{animation:none!important}
+  body[data-module="ops"]::after{display:none}
+  body[data-module="leads"]::after{display:none}
+}
+/* On a phone these cost paint time for very little gain, and the sweep can
+   sit under a scrolling table. Keep the tint, drop the movement. */
+@media(max-width:720px){
+  body[data-module="ops"]::after,
+  body[data-module="leads"]::after{display:none}
+  body[data-module="sales"]::before{animation:none}
+}
+
+
+/* Cards sit slightly translucent over the backdrop, so the motion reads
+   across the page instead of only in the gutters. Text contrast is
+   unaffected: the surface stays within a point or two of solid white. */
+body[data-module] .card,
+body[data-module] .kpi,
+body[data-module] .table-card,
+body[data-module] .lead,
+body[data-module] .seg{
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+body[data-module] .appbar{
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
