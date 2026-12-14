@@ -14,6 +14,7 @@ formatting.
 from __future__ import annotations
 
 import re
+import os
 import sqlite3
 from contextlib import contextmanager
 from typing import Any, Iterable
@@ -31,8 +32,22 @@ if IS_PG:                                               # pragma: no cover
     def _get_pool() -> "ConnectionPool":
         global _pool
         if _pool is None:
+            # Serverless wants a pool that opens nothing until asked and
+            # gives up quickly. Eagerly opening (min_size>0, open=True) means
+            # a bad password is retried in a loop by the pool's own worker,
+            # which is enough to keep Supabase's auth circuit breaker shut.
+            serverless = bool(os.getenv("VERCEL")
+                              or os.getenv("AWS_LAMBDA_FUNCTION_NAME")
+                              or os.getenv("SERVERLESS"))
             _pool = ConnectionPool(
-                DATABASE_URL, min_size=1, max_size=8, timeout=30,
+                DATABASE_URL,
+                min_size=0 if serverless else 1,
+                max_size=2 if serverless else 8,
+                # Vercel kills the function at 10s, so fail first and surface
+                # a real error instead of being cut off mid-wait.
+                timeout=8 if serverless else 30,
+                max_idle=30 if serverless else 600,
+                reconnect_timeout=5 if serverless else 300,
                 kwargs={
                     "row_factory": dict_row,
                     "autocommit": False,
@@ -44,6 +59,8 @@ if IS_PG:                                               # pragma: no cover
                     # transaction pooler alike.
                     "prepare_threshold": None,
                 },
+                # Opened either way: with min_size=0 nothing is connected
+                # until a query asks for it, which is the behaviour we want.
                 open=True,
             )
         return _pool

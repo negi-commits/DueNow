@@ -46,8 +46,24 @@ def ensure_data_dir() -> None:
 # dashboard URL already carries, and we add it if it is missing.
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if DATABASE_URL:
+    # Tolerate a pasted "psql ..." prefix and surrounding quotes, which are
+    # easy to copy from the dashboard by accident.
+    if DATABASE_URL.lower().startswith("psql "):
+        DATABASE_URL = DATABASE_URL[5:].strip()
+    DATABASE_URL = DATABASE_URL.strip('"').strip("'").strip()
     if DATABASE_URL.startswith("postgres://"):      # normalise the old scheme
         DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+    if not DATABASE_URL.startswith("postgresql://"):
+        raise RuntimeError(
+            "DATABASE_URL must start with postgresql:// - got something else. "
+            "Copy the Transaction pooler string from Supabase "
+            "(Project Settings > Database > Connection string) and make sure "
+            "the whole value is on one line with no spaces in it.")
+    if " " in DATABASE_URL:
+        raise RuntimeError(
+            "DATABASE_URL contains a space, so it cannot be parsed as a URL. "
+            "This usually means the [YOUR-PASSWORD] placeholder was replaced "
+            "but a space was left behind, or the password itself has a space.")
     if "sslmode=" not in DATABASE_URL:
         DATABASE_URL += ("&" if "?" in DATABASE_URL else "?") + "sslmode=require"
 
