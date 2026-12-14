@@ -18,7 +18,7 @@ import sqlite3
 from contextlib import contextmanager
 from typing import Any, Iterable
 
-from .config import DATABASE_URL, DB_PATH
+from .config import DATABASE_URL, DB_PATH, ensure_data_dir
 
 IS_PG = bool(DATABASE_URL)
 _pool = None   # populated lazily on the Postgres path
@@ -168,6 +168,7 @@ def session():
         with _get_pool().connection() as conn:
             yield conn                                  # pool commits on exit
         return
+    ensure_data_dir()           # only now, and only for the SQLite path
     conn = sqlite3.connect(DB_PATH, timeout=30, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     try:

@@ -28,8 +28,17 @@ PORT = _int("PORT", 8000)
 
 # A writable data dir; on most PaaS you mount a volume here.
 DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data"))
-DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = Path(os.getenv("DB_PATH", DATA_DIR / "opstrack.db"))
+
+
+def ensure_data_dir() -> None:
+    """Create the SQLite folder, and only when SQLite is actually in use.
+
+    Doing this at import time takes the whole app down on a serverless host,
+    where the filesystem is read-only and no SQLite file is wanted anyway --
+    the database is Postgres there. Called from db.py on the SQLite path.
+    """
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # Set DATABASE_URL to run on Postgres instead of SQLite. This is the Supabase
 # path - copy the connection string from the project dashboard. Supabase hands

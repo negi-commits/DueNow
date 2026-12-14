@@ -844,7 +844,15 @@ def mobile_page(occ_id: int, t: str = ""):
 
 
 # ------------------------------------------------------------ web client
-app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
+# Mounting raises at import time if the folder is absent, which on a
+# serverless host takes the whole app down before it serves one request.
+# Fail loudly in the log instead, so the cause is readable.
+_static = WEB_DIR / "static"
+if _static.is_dir():
+    app.mount("/static", StaticFiles(directory=_static), name="static")
+else:                                                   # pragma: no cover
+    log.error("static files missing at %s - the web/ folder was not deployed; "
+              "check includeFiles in vercel.json", _static)
 
 
 @app.get("/login")
