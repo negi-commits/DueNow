@@ -1,11 +1,11 @@
-.venv/
-venv/
-__pycache__/
-*.pyc
+node_modules/
+.next/
 .env
 .env.local
-data/*.db
-data/*.db-wal
-data/*.db-shm
+.env.*.local
 .vercel
 .DS_Store
+*.log
+
+# old local SQLite data from the Python version
+data/

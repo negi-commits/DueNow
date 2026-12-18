@@ -1,0 +1,23 @@
+{
+  "name": "duenow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DueNow - a daily operations tracker with deadline alerts",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-push": "^3.6.7"
+  }
+}
